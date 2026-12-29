@@ -54,7 +54,9 @@ export const addBlog = async (req, res) => {
 
 export const getAllBlogs = async (req, res) => {
   try {
-    const blogs = await Blog.find({ isPublished: true });
+    const blogs = await Blog.find({ isPublished: true }).sort({
+      createdAt: -1,
+    });
     res.json({ success: true, blogs });
   } catch (error) {
     res.json({ success: false, message: error.message });

@@ -6,18 +6,19 @@ import toast from "react-hot-toast";
 import { parse } from "marked";
 
 const AddBlog = () => {
-  const { axios } = useAppContext();
+  const { axios, fetchBlogs } = useAppContext();
   const [isAdding, setIsAdding] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const editorRef = useRef(null);
   const quillRef = useRef(null);
+  const imageInputRef = useRef(null);
 
   const [image, setImage] = useState(false);
   const [title, setTitle] = useState("");
   const [subTitle, setSubTitle] = useState("");
   const [category, setCategory] = useState("Startup");
-  const [isPublished, setIsPublished] = useState(false);
+  const [isPublished, setIsPublished] = useState(true);
 
   const generateContent = async () => {
     if (!title) return toast.error("Please enter a title");
@@ -35,7 +36,7 @@ const AddBlog = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || error.message);
     } finally {
       setLoading(false);
     }
@@ -61,18 +62,24 @@ const AddBlog = () => {
       const { data } = await axios.post("/api/blog/add", formData);
 
       if (data.success) {
-        toast.success(data.message);
+        await fetchBlogs();
+        toast.success(
+          isPublished
+            ? data.message
+            : "Blog saved as a draft. Publish it from All blogs to show it on the homepage."
+        );
         setImage(false);
+        imageInputRef.current.value = "";
         setTitle("");
         setSubTitle("");
         quillRef.current.root.innerHTML = "";
         setCategory("Startup");
-        setIsPublished(false);
+        setIsPublished(true);
       } else {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || error.message);
     } finally {
       setIsAdding(false);
     }
@@ -99,6 +106,7 @@ const AddBlog = () => {
             className="mt-2 h-16 rounded cursor-pointer"
           />
           <input
+            ref={imageInputRef}
             onChange={(e) => setImage(e.target.files[0])}
             type="file"
             id="image"
@@ -162,7 +170,7 @@ const AddBlog = () => {
         </select>
 
         <div className="flex gap-2 mt-4">
-          <p>Publish Now</p>
+          <p>Publish Now (uncheck to save as a draft)</p>
           <input
             type="checkbox"
             checked={isPublished}

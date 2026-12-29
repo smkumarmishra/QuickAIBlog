@@ -39,6 +39,7 @@ export const AppProvider = ({ children }) => {
     setToken,
     blogs,
     setBlogs,
+    fetchBlogs,
     input,
     setInput,
   };

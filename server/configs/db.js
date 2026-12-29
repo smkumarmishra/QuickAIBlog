@@ -6,7 +6,18 @@ const connectDB = async () => {
       console.log("MongoDB Database Connected 🔗")
     );
 
-    await mongoose.connect(`${process.env.MONGODB_URI}/quickblog`);
+    const mongoUri = process.env.MONGODB_URI?.trim();
+    if (!mongoUri) {
+      throw new Error("MONGODB_URI is not configured.");
+    }
+
+    const queryIndex = mongoUri.indexOf("?");
+    const baseUri = queryIndex === -1 ? mongoUri : mongoUri.slice(0, queryIndex);
+    const options = queryIndex === -1 ? "" : mongoUri.slice(queryIndex);
+
+    await mongoose.connect(
+      `${baseUri.replace(/\/+$/, "")}/quickblog${options}`
+    );
   } catch (error) {
     console.log(error.message);
   }

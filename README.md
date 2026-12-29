@@ -244,7 +244,7 @@ cd ../server && npm install
 **Client (.env)**
 
 ```env
-VITE_API_BASE_URL=http://localhost:5000
+VITE_BASE_URL=http://localhost:3000
 VITE_IMAGEKIT_URL_ENDPOINT=your-imagekit-endpoint
 VITE_IMAGEKIT_PUBLIC_KEY=your-imagekit-public-key
 ```
@@ -257,8 +257,14 @@ GEMINI_API_KEY=your-google-gemini-key
 IMAGEKIT_PRIVATE_KEY=your-imagekit-private-key
 JWT_SECRET=your-jwt-secret-key
 ADMIN_EMAIL=your-admin-email
-PORT=5000
+ADMIN_PASSWORD=your-admin-password
+PORT=3000
 ```
+
+The client uses `VITE_BASE_URL` for API requests. Set `ADMIN_EMAIL`,
+`ADMIN_PASSWORD`, and `JWT_SECRET` in `server/.env` to enable admin login.
+Email matching ignores surrounding whitespace and letter case; the password
+must match exactly.
 
 4. Start the development servers:
 

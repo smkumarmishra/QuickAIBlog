@@ -5,19 +5,34 @@ import Comment from "../models/Comment.js";
 export const adminLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
+    const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    const jwtSecret = process.env.JWT_SECRET;
 
-    if (
-      email !== process.env.ADMIN_EMAIL ||
-      password !== process.env.ADMIN_PASSWORD
-    ) {
-      return res.json({ success: false, message: "Invalid Credentials" });
+    if (!adminEmail || !adminPassword || !jwtSecret) {
+      return res.status(500).json({
+        success: false,
+        message:
+          "Admin login is not configured. Set ADMIN_EMAIL, ADMIN_PASSWORD, and JWT_SECRET in server/.env.",
+      });
     }
 
-    const token = jwt.sign({ email }, process.env.JWT_SECRET);
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      email.trim().toLowerCase() !== adminEmail ||
+      password !== adminPassword
+    ) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Invalid Credentials" });
+    }
+
+    const token = jwt.sign({ email: adminEmail }, jwtSecret);
 
     res.json({ success: true, token });
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 

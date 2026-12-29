@@ -1,9 +1,16 @@
 import express from "express";
-import "dotenv/config";
 import cors from "cors";
-import connectDB from "./configs/db.js";
-import adminRouter from "./routes/adminRoutes.js";
-import blogRouter from "./routes/blogRoutes.js";
+import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+dotenv.config({
+  path: path.join(path.dirname(fileURLToPath(import.meta.url)), ".env"),
+});
+
+const { default: connectDB } = await import("./configs/db.js");
+const { default: adminRouter } = await import("./routes/adminRoutes.js");
+const { default: blogRouter } = await import("./routes/blogRoutes.js");
 
 const app = express();
 
