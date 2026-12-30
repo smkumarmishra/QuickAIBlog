@@ -70,7 +70,7 @@ const Blog = () => {
   }, []);
 
   return data ? (
-    <div className="relative">
+    <div className="article-page relative">
       <img
         src={assets.gradientBackground}
         alt="background"
@@ -79,9 +79,9 @@ const Blog = () => {
 
       <Navbar />
 
-      <div className="text-center mt-20 text-gray-600">
+      <div className="article-heading text-center text-gray-600">
         <p className="text-primary py-4 font-medium">
-          Pubished on {Moment(data.createdAt).format("MMMM Do YYYY")}
+          Published on {Moment(data.createdAt).format("MMMM Do YYYY")}
         </p>
         <h1 className="text-2xl sm:text-5xl font-semibold max-w-2xl mx-auto text-gray-800">
           {data.title}
@@ -96,8 +96,8 @@ const Blog = () => {
         </a>
       </div>
 
-      <div className="mx-5 max-w-5xl md:mx-auto my-10 mt-6">
-        <img src={data.image} alt="image" className="rounded-3xl mb-5" />
+      <div className="article-content my-10 mt-6">
+        <img src={data.image} alt={data.title} className="article-cover mb-5" />
 
         <div
           className="rich-text max-w-3xl mx-auto"
@@ -105,13 +105,13 @@ const Blog = () => {
         ></div>
 
         {/* Comments Section */}
-        <div className="mt-14 mb-10 max-w-3xl mx-auto">
+        <div className="article-comments mt-14 mb-10 max-w-3xl mx-auto">
           <p className="font-semibold mb-4">Comments ({comments.length})</p>
           <div className="flex flex-col gap-4">
             {comments.map((item, index) => (
               <div
                 key={index}
-                className="relative bg-primary/2 border border-primary/5 max-w-xl p-4 rounded text-gray-600"
+                className="comment-card relative max-w-xl p-4 text-gray-600"
               >
                 <div className="flex items-center gap-2 mb-2">
                   <img src={assets.user_icon} alt="user" className="w-6" />
@@ -127,7 +127,7 @@ const Blog = () => {
         </div>
 
         {/* Add Comment Section */}
-        <div className="max-w-3xl mx-auto">
+        <div className="article-add-comment max-w-3xl mx-auto">
           <p className="font-semibold mb-4">Add your comment</p>
           <form
             onSubmit={addComment}
@@ -160,7 +160,7 @@ const Blog = () => {
         </div>
 
         {/* Share Buttons */}
-        <div className="my-24 max-w-3xl mx-auto">
+        <div className="article-share my-24 max-w-3xl mx-auto">
           <p className="font-semibold my-4">
             Share this article on social media
           </p>

@@ -18,27 +18,27 @@ const Header = () => {
   };
 
   return (
-    <div className="mx-8 sm:mx-16 xl:mx-24 relative">
-      <div className="text-center mt-20 mb-8">
-        <div className="inline-flex items-center justify-center gap-4 px-6 py-1.5 mb-4 border border-primary/40 bg-primary/10 rounded-full text-sm text-primary">
-          <p>New: AI feature integrated</p>
-          <img src={assets.star_icon} alt="star" className="w-2.5" />
+    <section className="hero-shell home-hero">
+      <div className="hero-content home-hero-content">
+        <div className="home-hero-kicker inline-flex items-center justify-center gap-4 px-6 py-1.5 mb-4 rounded-full text-sm">
+          <p>IDEAS FOR THE CURIOUS</p>
+          <img src={assets.star_icon} alt="" aria-hidden="true" className="w-2.5" />
         </div>
 
-        <h1 className="text-3xl sm:text-6xl font-semibold sm:leading-16 text-gray-700">
-          Your own <span className="text-primary">blogging</span> <br />{" "}
-          platform.
+        <h1 className="font-semibold">
+          Fresh ideas.
+          <br />
+          <span>Clear perspective.</span>
         </h1>
 
-        <p className="my-6 sm:my-8 max-w-2xl m-auto max-sm:text-xs text-gray-500">
-          This is your space to think out loud, to share what matters, and to
-          write without filters. Whether it’s one word or a thousand, your story
-          starts right here.
+        <p className="my-6 sm:my-8 max-w-2xl">
+          Thoughtful reads on technology, startups, money, and everyday life —
+          made for people who like to stay curious.
         </p>
 
         <form
           onSubmit={onSubmitHandler}
-          className="flex justify-between max-w-lg max-sm:scale-75 mx-auto border border-gray-300 bg-white rounded overflow-hidden"
+          className="flex justify-between max-w-lg border bg-white overflow-hidden"
         >
           <input
             ref={inputRef}
@@ -49,30 +49,42 @@ const Header = () => {
           />
           <button
             type="submit"
-            className="bg-primary text-white px-8 py-2 m-1.5 rounded hover:scale-105 transition-all cursor-pointer"
+            className="bg-primary text-white hover:scale-105 transition-all cursor-pointer"
           >
             Search
           </button>
         </form>
+        <div className="home-search-reset">
+          {input && (
+            <button
+              onClick={onClear}
+              className="font-light text-xs py-1 px-3 cursor-pointer"
+            >
+              Clear Search
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="text-center">
-        {input && (
-          <button
-            onClick={onClear}
-            className="border font-light text-xs py-1 px-3 rounded-sm shadow-custom-sm cursor-pointer"
-          >
-            Clear Search
-          </button>
-        )}
+      <div className="home-hero-art" aria-hidden="true">
+        <div className="home-hero-art-orbit" />
+        <div className="home-hero-note home-hero-note-main">
+          <span>FIELD NOTES&nbsp; / &nbsp;01</span>
+          <strong>
+            Curiosity
+            <br />
+            looks good
+            <br />
+            on you.
+          </strong>
+          <i>Q.</i>
+        </div>
+        <div className="home-hero-note home-hero-note-side">
+          <span>THE NEXT BIG IDEA</span>
+          <strong>Start here <b>↗</b></strong>
+        </div>
       </div>
-
-      <img
-        src={assets.gradientBackground}
-        alt="bg-image"
-        className="absolute -top-50 -z-1 opacity-50"
-      />
-    </div>
+    </section>
   );
 };
 

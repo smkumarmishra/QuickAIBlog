@@ -27,11 +27,23 @@ const ListBlog = () => {
   }, []);
 
   return (
-    <div className="flex-1 pt-5 px-5 sm:pt-12 sm:pl-16 bg-blue-50/50">
-      <h1>All blogs</h1>
+    <main className="admin-page admin-content-page blog-list-page flex-1">
+      <header className="content-page-heading">
+        <div>
+          <p className="content-page-kicker">STORY ARCHIVE</p>
+          <h1>Blog library</h1>
+          <p className="content-page-description">
+            Every story, all in one place. Keep your collection fresh.
+          </p>
+        </div>
+        <div className="content-page-count">
+          <span />
+          {blogs.length} {blogs.length === 1 ? "story" : "stories"}
+        </div>
+      </header>
 
-      <div className="relative h-4/5 mt-4 max-w-4xl overflow-x-auto shadow rounded-lg scrollbar-hide bg-white">
-        <table className="w-full text-sm text-gray-500">
+      <div className="admin-table-wrap content-table-wrap relative mt-5 max-w-4xl overflow-x-auto bg-white">
+        <table className="admin-table w-full text-sm text-gray-500">
           <thead className="text-xs text-gray-600 text-left uppercase">
             <tr>
               <th scope="col" className="px-2 py-4 xl:px-6">
@@ -70,7 +82,7 @@ const ListBlog = () => {
           </tbody>
         </table>
       </div>
-    </div>
+    </main>
   );
 };
 

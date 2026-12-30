@@ -3,7 +3,7 @@ import { assets } from "../../assets/assets";
 
 const Sidebar = () => {
   return (
-    <div className="flex flex-col border-r border-gray-200 min-h-full pt-6">
+    <nav aria-label="Admin navigation" className="admin-sidebar flex flex-col border-r min-h-full">
       <NavLink
         end={true}
         to="/admin"
@@ -52,7 +52,7 @@ const Sidebar = () => {
         <img src={assets.comment_icon} alt="message" className="min-w-4 w-5" />
         <p className="hidden md:inline-block">Comments</p>
       </NavLink>
-    </div>
+    </nav>
   );
 };
 

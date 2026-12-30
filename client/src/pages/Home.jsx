@@ -6,13 +6,13 @@ import BlogList from "./BlogList";
 
 const Home = () => {
   return (
-    <>
+    <div className="home-page">
       <Navbar />
       <Header />
       <BlogList />
       <Newsletter />
       <Footer />
-    </>
+    </div>
   );
 };
 

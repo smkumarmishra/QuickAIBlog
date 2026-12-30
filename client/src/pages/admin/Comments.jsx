@@ -24,14 +24,21 @@ const Comments = () => {
   }, []);
 
   return (
-    <div className="flex-1 pt-5 px-5 sm:pt-12 sm:pl-16 bg-blue-50/50">
-      <div className="flex justify-between items-center max-w-3xl">
-        <h1>Comments</h1>
-        <div className="flex gap-4">
+    <main className="admin-page admin-content-page comments-page flex-1">
+      <header className="content-page-heading comments-page-heading">
+        <div>
+          <p className="content-page-kicker">COMMUNITY / MODERATION</p>
+          <h1>Comments</h1>
+          <p className="content-page-description">
+            Review the conversation and keep your community welcoming.
+          </p>
+        </div>
+        <div className="admin-table-filter comment-filters">
           <button
             onClick={() => setFilter("Approved")}
-            className={`shadow-custom-sm border rounded-full px-4 py-1 cursor-pointer text-xs ${
-              filter === "Approved" ? "text-primary" : "text-gray-700"
+            aria-pressed={filter === "Approved"}
+            className={`comment-filter ${
+              filter === "Approved" ? "comment-filter-active" : ""
             }`}
           >
             Approved
@@ -39,17 +46,18 @@ const Comments = () => {
 
           <button
             onClick={() => setFilter("Not Approved")}
-            className={`shadow-custom-sm border rounded-full px-4 py-1 cursor-pointer text-xs ${
-              filter === "Not Approved" ? "text-primary" : "text-gray-700"
+            aria-pressed={filter === "Not Approved"}
+            className={`comment-filter ${
+              filter === "Not Approved" ? "comment-filter-active" : ""
             }`}
           >
             Not Approved
           </button>
         </div>
-      </div>
+      </header>
 
-      <div className="relative h-4/5 max-w-3xl overflow-x-auto mt-4 bg-white shadow rounded-lg scrollbar-hide">
-        <table className="w-full text-sm text-gray-500">
+      <div className="admin-table-wrap content-table-wrap comments-table-wrap relative max-w-3xl overflow-x-auto mt-5 bg-white">
+        <table className="admin-table w-full text-sm text-gray-500">
           <thead className="text-xs text-gray-700 text-left uppercase">
             <tr>
               <th scope="col" className="px-6 py-3">
@@ -83,7 +91,7 @@ const Comments = () => {
           </tbody>
         </table>
       </div>
-    </div>
+    </main>
   );
 };
 

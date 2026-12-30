@@ -22,14 +22,22 @@ const BlogList = () => {
   };
 
   return (
-    <div>
-      <div className="flex justify-center gap-4 sm:gap-8 my-10 relative">
+    <section className="blog-section">
+      <header className="blog-list-intro">
+        <div>
+          <p className="blog-list-kicker">THE QUICKAIBLOG JOURNAL</p>
+          <h2>Good ideas live here.</h2>
+          <p>Explore stories to spark your next thought.</p>
+        </div>
+        <span className="blog-list-edition">A LITTLE MORE CURIOUS</span>
+      </header>
+      <div className="category-tabs flex justify-center relative">
         {blogCategories.map((item) => (
           <div key={item} className="relative">
             <button
               onClick={() => setMenu(item)}
-              className={`cursor-pointer text-gray-500 ${
-                menu === item && "text-white px-4 pt-0.5"
+              className={`category-tab cursor-pointer ${
+                menu === item ? "category-tab-active" : ""
               }`}
             >
               {item}
@@ -45,14 +53,14 @@ const BlogList = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8 mb-24 mx-8 sm:mx-16 xl:mx-40">
+      <div className="blog-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {filteredBlogs()
           .filter((blog) => (menu === "All" ? true : blog.category === menu))
           .map((blog) => (
             <BlogCard key={blog._id} blog={blog} />
           ))}
       </div>
-    </div>
+    </section>
   );
 };
 
