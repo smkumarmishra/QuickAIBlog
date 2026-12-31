@@ -19,6 +19,7 @@ const Comments = () => {
     }
   };
 
+  // using fetch comments to get the comments from the backend when the component mounts...
   useEffect(() => {
     fetchComments();
   }, []);

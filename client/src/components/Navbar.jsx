@@ -4,6 +4,7 @@ import { useAppContext } from "../context/AppContext";
 const Navbar = () => {
   const { navigate, token } = useAppContext();
 
+
   return (
     <div className="site-nav flex justify-between items-center">
       <img

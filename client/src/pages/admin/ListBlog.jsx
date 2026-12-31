@@ -12,7 +12,8 @@ const ListBlog = () => {
     try {
       const { data } = await axios.get("/api/admin/blogs");
 
-      if (data.success) {
+      if (data.success) { 
+        
         setBlogs(data.blogs);
       } else {
         toast.error(data.message);
