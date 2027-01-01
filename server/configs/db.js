@@ -9,6 +9,7 @@ const connectDB = async () => {
     const mongoUri = process.env.MONGODB_URI?.trim();
     if (!mongoUri) {
       throw new Error("MONGODB_URI is not configured.");
+      
     }
 
     const queryIndex = mongoUri.indexOf("?");
@@ -19,7 +20,11 @@ const connectDB = async () => {
       `${baseUri.replace(/\/+$/, "")}/quickblog${options}`
     );
   } catch (error) {
-    console.log(error.message);
+    console.error(
+      "MongoDB connection failed:",
+      error instanceof Error ? error.message : "Unknown error"
+    );
+    throw error;
   }
 };
 

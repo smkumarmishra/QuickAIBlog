@@ -3,7 +3,54 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
+const api = axios.create({
+  baseURL: import.meta.env.VITE_BASE_URL,
+});
+
+const getRequestDetails = (config) => {
+  const method = config?.method?.toUpperCase() || "UNKNOWN";
+  const url = config?.url?.split("?")[0] || "unknown URL";
+  const startedAt = config?.metadata?.startedAt;
+  const duration =
+    typeof startedAt === "number" ? ` (${Date.now() - startedAt}ms)` : "";
+
+  return { method, url, duration };
+};
+
+api.interceptors.request.use((config) => {
+  if (import.meta.env.DEV) {
+    config.metadata = { startedAt: Date.now() };
+    const { method, url } = getRequestDetails(config);
+    console.info(`[API] -> ${method} ${url}`);
+  }
+
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => {
+    if (import.meta.env.DEV) {
+      const { method, url, duration } = getRequestDetails(response.config);
+      console.info(
+        `[API] <- ${method} ${url} ${response.status}${duration}`
+      );
+    }
+
+    return response;
+  },
+  (error) => {
+    if (import.meta.env.DEV) {
+      const { method, url, duration } = getRequestDetails(error.config);
+      const status = error.response?.status;
+      const statusDetails = status ? ` ${status}` : "";
+      console.error(
+        `[API] xx ${method} ${url}${statusDetails}${duration}: ${error.message}`
+      );
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 const AppContext = createContext();
 
@@ -16,7 +63,7 @@ export const AppProvider = ({ children }) => {
 
   const fetchBlogs = async () => {
     try {
-      const { data } = await axios.get("/api/blog/all");
+      const { data } = await api.get("/api/blog/all");
       data.success ? setBlogs(data.blogs) : toast.error(data.message);
     } catch (error) {
       toast.error(error.message);
@@ -28,12 +75,12 @@ export const AppProvider = ({ children }) => {
     const token = localStorage.getItem("token");
     if (token) {
       setToken(token);
-      axios.defaults.headers.common["Authorization"] = `${token}`;
+      api.defaults.headers.common["Authorization"] = `${token}`;
     }
   }, []);
 
   const value = {
-    axios,
+    axios: api,
     navigate,
     token,
     setToken,

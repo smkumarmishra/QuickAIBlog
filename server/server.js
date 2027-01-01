@@ -18,6 +18,25 @@ await connectDB();
 
 // Middlewares
 app.use(cors());
+app.use((req, res, next) => {
+  const startedAt = Date.now();
+
+  res.on("finish", () => {
+    const method = req.method;
+    const url = req.originalUrl.split("?")[0];
+    const message = `[API] ${method} ${url} ${res.statusCode} (${Date.now() - startedAt}ms)`;
+
+    if (res.statusCode >= 500) {
+      console.error(message);
+    } else if (res.statusCode >= 400) {
+      console.warn(message);
+    } else {
+      console.info(message);
+    }
+  });
+
+  next();
+});
 app.use(express.json());
 
 // Routes
