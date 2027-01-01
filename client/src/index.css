@@ -489,6 +489,27 @@ select:focus-visible {
   font-weight: 700;
 }
 
+.admin-menu-toggle,
+.admin-sidebar-backdrop,
+.admin-sidebar-logout {
+  display: none;
+}
+
+.admin-sidebar-logout {
+  align-items: center;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #61716a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-sidebar-logout:hover {
+  background: #f3f7f4;
+  color: var(--jade);
+}
+
 .admin-page {
   min-width: 0;
   padding: 42px clamp(18px, 4vw, 56px);
@@ -1767,31 +1788,104 @@ select:focus-visible {
     width: 128px;
   }
 
+  .admin-topbar-logout {
+    display: none;
+  }
+
+  .admin-topbar .admin-menu-toggle {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--jade-dark);
+    cursor: pointer;
+  }
+
+  .admin-menu-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
   .admin-workspace {
     min-height: calc(100vh - 66px);
-    flex-direction: column-reverse;
+    flex-direction: row;
   }
 
   .admin-sidebar {
-    position: sticky;
-    z-index: 4;
-    bottom: 0;
+    position: fixed;
+    z-index: 11;
+    top: 66px;
+    right: 0;
     display: flex;
-    width: 100%;
-    min-height: 68px;
-    justify-content: space-around;
-    border-top: 1px solid var(--line);
-    border-right: 0;
-    padding: 7px 8px;
-    box-shadow: 0 -8px 20px #20332f0a;
+    width: min(82vw, 320px);
+    height: calc(100vh - 66px);
+    height: calc(100dvh - 66px);
+    min-height: 0;
+    padding: 18px 14px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    box-shadow: -12px 0 30px #20332f12;
+    transform: translateX(105%);
+    transition: transform 180ms ease, visibility 180ms ease;
+    visibility: hidden;
+  }
+
+  .admin-sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .admin-sidebar-backdrop {
+    position: fixed;
+    z-index: 10;
+    inset: 66px 0 0;
+    display: block;
+    border: 0;
+    background: #17231f66;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 180ms ease, visibility 180ms ease;
+    visibility: hidden;
+  }
+
+  .admin-sidebar-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
   }
 
   .admin-sidebar a {
     display: flex;
     min-width: 0;
-    flex: 1;
-    justify-content: center;
+    flex: 0 0 auto;
+    justify-content: flex-start;
     padding: 10px 8px;
+  }
+
+  .admin-sidebar-logout {
+    display: flex;
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: 12px 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .admin-sidebar-logout svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
   }
 
   .admin-sidebar a img {
@@ -1799,7 +1893,7 @@ select:focus-visible {
   }
 
   .admin-page {
-    min-height: calc(100vh - 134px);
+    min-height: calc(100vh - 66px);
     padding: 26px 18px 32px;
   }
 
