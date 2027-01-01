@@ -1,26 +1,17 @@
 <div align="center">
 
-# 𓂃🖊 QUICKBLOG ✍️ ᯓ➤
+# 𓂃🖊 QUICKAIBLOG BY Saurbh Kumar Mishra ✍️ ᯓ➤
 
 AI-Powered Blogging Platform with Intelligent Content Generation
 
-![Last Commit](https://img.shields.io/github/last-commit/elyse502/QuickBlog?style=flat-square)
-![Languages](https://img.shields.io/github/languages/top/elyse502/QuickBlog?style=flat-square&color=blue)
-![License](https://img.shields.io/badge/license-ISC-blue?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.0.0-success?style=flat-square)
+
 
 _Powered by cutting-edge AI and modern technologies:_
 
-![React](https://img.shields.io/badge/React-19.1.1-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Google Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=flat-square&logo=google&logoColor=white)
-![Express](https://img.shields.io/badge/Express-6.1.0-000000?style=flat-square&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![ImageKit](https://img.shields.io/badge/ImageKit-FF0000?style=flat-square&logo=imagekit&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
 
 ## LIVE - DEMO 🌐
 
-Visit the 👉 [_LINK 🔗_](https://elyseedev-quick-blog.vercel.app)
+
 
 | User Interface | Admin Dashboard              |
 | -------------- | ---------------------------- |
@@ -394,7 +385,6 @@ cd client && npm run dev
 
 ### Frontend (Vercel)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyourusername%2FQuickBlog%2Ftree%2Fmain%2Fclient)
 
 ### Backend (Render/Railway)
 
@@ -457,30 +447,24 @@ We welcome contributions! Please follow these steps:
 
 ## License
 
-Distributed under the MIT License. See [`LICENSE`](https://github.com/elyse502/PingUp/blob/main/LICENSE) for more information.
 
 ---
 
 ## Support
 
-For support, email _elyseniyibizi502@gmail.com_ or create an issue in the GitHub repository.
 
 ---
 
 ## 📞 Contact
 
-For any questions or support, please contact:
 
-- [**NIYIBIZI Elysée**](https://linktr.ee/niyibizi_elysee)👨🏿‍💻 | [Github](https://github.com/elyse502) | [Linkedin](https://www.linkedin.com/in/niyibizi-elys%C3%A9e/) | [Twitter](https://twitter.com/Niyibizi_Elyse).
-- **Email**: <elyseniyibizi502@gmail.com>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/niyibizi-elys%C3%A9e/) [![@phenrysay](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/Niyibizi_Elyse) [![pH-7](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elyse502)
 
 ---
 
 <div align="center">
 
-**QUICKBLOG** - Where AI meets creative writing! 🚀
+**QUICKAIBLOG** - Where AI meets creative writing! 🚀
 
 _Built with ❤️ using the MERN stack and Google's Gemini AI technology._
 
